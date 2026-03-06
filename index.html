@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Calculadora de Flip Imobiliário</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+        
+        h1 {
+            font-size: 32px;
+            color: #2d3748;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #4a5568;
+            margin-bottom: 8px;
+        }
+        
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            transition: border-color 0.2s;
+        }
+        
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .results {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            padding: 30px;
+            color: white;
+            margin-top: 30px;
+        }
+        
+        .results-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .result-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .result-value {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .big-result {
+            text-align: center;
+            padding: 20px;
+            margin: 20px 0;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+        }
+        
+        .big-result-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+        
+        .big-result-value {
+            font-size: 36px;
+            font-weight: 700;
+        }
+        
+        .warning {
+            background: #fed7d7;
+            color: #c53030;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .success {
+            background: #c6f6d5;
+            color: #22543d;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏠 Calculadora de Flip Imobiliário</h1>
+        <div class="subtitle">Analise a viabilidade de investimentos em imóveis para reforma e revenda</div>
+        
+        <div class="section">
+            <div class="section-title">💰 Custos de Aquisição</div>
+            <div class="input-group">
+                <label for="purchasePrice">Preço de Compra (R$)</label>
+                <input type="number" id="purchasePrice" value="300000" step="1000">
+            </div>
+            <div class="input-group">
+                <label for="itbiTax">ITBI (%) - Geralmente 2-3%</label>
+                <input type="number" id="itbiTax" value="2" step="0.1">
+            </div>
+            <div class="input-group">
+                <label for="registrationFees">Cartório e Registro (R$)</label>
+                <input type="number" id="registrationFees" value="3000" step="100">
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">🔨 Custos de Reforma</div>
+            <div class="input-group">
+                <label for="renovationCost">Custo Total de Reforma (R$)</label>
+                <input type="number" id="renovationCost" value="50000" step="1000">
+            </div>
+            <div class="input-group">
+                <label for="renovationPeriod">Período de Reforma (meses)</label>
+                <input type="number" id="renovationPeriod" value="3" step="1">
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">📅 Custos de Manutenção</div>
+            <div class="input-group">
+                <label for="iptuMonthly">IPTU Mensal (R$)</label>
+                <input type="number" id="iptuMonthly" value="500" step="50">
+            </div>
+            <div class="input-group">
+                <label for="condoFee">Condomínio Mensal (R$) - Se houver</label>
+                <input type="number" id="condoFee" value="800" step="50">
+            </div>
+            <div class="input-group">
+                <label for="utilities">Utilidades (água, luz) Mensais (R$)</label>
+                <input type="number" id="utilities" value="200" step="50">
+            </div>
+            <div class="input-group">
+                <label for="sellingPeriod">Tempo para Vender (meses)</label>
+                <input type="number" id="sellingPeriod" value="3" step="1">
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">💵 Venda</div>
+            <div class="input-group">
+                <label for="salePrice">Preço de Venda Esperado (R$)</label>
+                <input type="number" id="salePrice" value="450000" step="1000">
+            </div>
+            <div class="input-group">
+                <label for="brokerFee">Comissão Imobiliária (%) - Geralmente 6%</label>
+                <input type="number" id="brokerFee" value="6" step="0.5">
+            </div>
+        </div>
+        
+        <div class="results" id="results">
+            <div class="results-title">📊 Análise do Negócio</div>
+            
+            <div class="result-item">
+                <span class="result-label">Investimento Total:</span>
+                <span class="result-value" id="totalInvestment">R$ 0</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Custos de Aquisição:</span>
+                <span class="result-value" id="acquisitionCosts">R$ 0</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Custos de Reforma:</span>
+                <span class="result-value" id="renovationCosts">R$ 0</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Custos de Manutenção:</span>
+                <span class="result-value" id="holdingCosts">R$ 0</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Custos de Venda:</span>
+                <span class="result-value" id="sellingCosts">R$ 0</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Período Total:</span>
+                <span class="result-value" id="totalPeriod">0 meses</span>
+            </div>
+            
+            <div class="big-result">
+                <div class="big-result-label">Lucro Líquido</div>
+                <div class="big-result-value" id="netProfit">R$ 0</div>
+            </div>
+            
+            <div class="result-item">
+                <span class="result-label">ROI Total:</span>
+                <span class="result-value" id="roi">0%</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">ROI Anualizado:</span>
+                <span class="result-value" id="annualizedRoi">0%</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Margem de Lucro:</span>
+                <span class="result-value" id="profitMargin">0%</span>
+            </div>
+            
+            <div id="assessment"></div>
+        </div>
+    </div>
+    
+    <script>
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(value);
+        }
+        
+        function formatPercent(value) {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'percent',
+                minimumFractionDigits: 1,
+                maximumFractionDigits: 1
+            }).format(value / 100);
+        }
+        
+        function calculate() {
+            // Get all inputs
+            const purchasePrice = parseFloat(document.getElementById('purchasePrice').value) || 0;
+            const itbiTax = parseFloat(document.getElementById('itbiTax').value) || 0;
+            const registrationFees = parseFloat(document.getElementById('registrationFees').value) || 0;
+            const renovationCost = parseFloat(document.getElementById('renovationCost').value) || 0;
+            const renovationPeriod = parseFloat(document.getElementById('renovationPeriod').value) || 0;
+            const iptuMonthly = parseFloat(document.getElementById('iptuMonthly').value) || 0;
+            const condoFee = parseFloat(document.getElementById('condoFee').value) || 0;
+            const utilities = parseFloat(document.getElementById('utilities').value) || 0;
+            const sellingPeriod = parseFloat(document.getElementById('sellingPeriod').value) || 0;
+            const salePrice = parseFloat(document.getElementById('salePrice').value) || 0;
+            const brokerFee = parseFloat(document.getElementById('brokerFee').value) || 0;
+            
+            // Calculate costs
+            const itbiAmount = purchasePrice * (itbiTax / 100);
+            const acquisitionCosts = purchasePrice + itbiAmount + registrationFees;
+            
+            const totalPeriod = renovationPeriod + sellingPeriod;
+            const monthlyHoldingCost = iptuMonthly + condoFee + utilities;
+            const holdingCosts = monthlyHoldingCost * totalPeriod;
+            
+            const brokerFeeAmount = salePrice * (brokerFee / 100);
+            const sellingCosts = brokerFeeAmount;
+            
+            const totalInvestment = acquisitionCosts + renovationCost + holdingCosts + sellingCosts;
+            
+            const netProfit = salePrice - totalInvestment;
+            const roi = (netProfit / (totalInvestment - sellingCosts)) * 100;
+            const annualizedRoi = totalPeriod > 0 ? (roi / totalPeriod) * 12 : 0;
+            const profitMargin = (netProfit / salePrice) * 100;
+            
+            // Update UI
+            document.getElementById('totalInvestment').textContent = formatCurrency(totalInvestment);
+            document.getElementById('acquisitionCosts').textContent = formatCurrency(acquisitionCosts);
+            document.getElementById('renovationCosts').textContent = formatCurrency(renovationCost);
+            document.getElementById('holdingCosts').textContent = formatCurrency(holdingCosts);
+            document.getElementById('sellingCosts').textContent = formatCurrency(sellingCosts);
+            document.getElementById('totalPeriod').textContent = `${totalPeriod} meses`;
+            document.getElementById('netProfit').textContent = formatCurrency(netProfit);
+            document.getElementById('roi').textContent = formatPercent(roi);
+            document.getElementById('annualizedRoi').textContent = formatPercent(annualizedRoi);
+            document.getElementById('profitMargin').textContent = formatPercent(profitMargin);
+            
+            // Assessment
+            const assessmentDiv = document.getElementById('assessment');
+            let assessmentHTML = '';
+            
+            if (netProfit < 0) {
+                assessmentHTML = '<div class="warning">⚠️ <strong>PREJUÍZO!</strong> Este negócio resultará em perda financeira. Não recomendado.</div>';
+            } else if (annualizedRoi < 12) {
+                assessmentHTML = '<div class="warning">⚠️ <strong>ROI BAIXO</strong> - Retorno anualizado menor que 12% (poupança/CDB). Considere outras opções.</div>';
+            } else if (annualizedRoi < 20) {
+                assessmentHTML = '<div class="success">✅ <strong>NEGÓCIO OK</strong> - Retorno razoável, mas avalie riscos e alternativas.</div>';
+            } else if (annualizedRoi < 30) {
+                assessmentHTML = '<div class="success">✅ <strong>BOM NEGÓCIO</strong> - Retorno atrativo! Valide premissas de custo e preço de venda.</div>';
+            } else {
+                assessmentHTML = '<div class="success">🚀 <strong>ÓTIMO NEGÓCIO!</strong> - ROI excelente. Confirme viabilidade e execute.</div>';
+            }
+            
+            assessmentDiv.innerHTML = assessmentHTML;
+        }
+        
+        // Add event listeners to all inputs
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('input', calculate);
+        });
+        
+        // Initial calculation
+        calculate();
+    </script>
+</body>
+</html>
